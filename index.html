@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ SYSTEM BREACHED ⚠️</title>
+    <style>
+        body { background: black; color: #00ff00; font-family: 'Courier New', monospace; margin: 0; overflow: hidden; }
+        #canvas { position: absolute; top: 0; left: 0; z-index: -1; opacity: 0.3; }
+        #wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; padding: 20px; }
+        
+        .warning { color: red; font-weight: bold; font-size: 1.5rem; animation: blink 0.5s infinite; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+
+        .console-box { background: rgba(0, 20, 0, 0.9); border: 1px solid #00ff00; padding: 20px; width: 90%; max-width: 500px; box-shadow: 0 0 20px #00ff00; text-align: left; font-size: 0.9rem; }
+        
+        button { background: transparent; border: 1px solid red; color: red; padding: 10px 20px; cursor: pointer; margin-top: 20px; font-family: 'Courier New'; }
+        button:hover { background: red; color: white; }
+
+        #final-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: none; z-index: 999; flex-direction: column; align-items: center; justify-content: center; }
+        .heart-rain { position: absolute; color: #ff0000; font-size: 25px; animation: fall 3s linear infinite; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div id="wrapper">
+        <div class="warning">⚠️ CRITICAL SECURITY ALERT ⚠️</div>
+        <p>Unidentified script detected. Remote access active.</p>
+        <div class="console-box" id="console">
+            > Initializing bypass...<br>
+            > Tracking device location...<br>
+        </div>
+        <button onclick="startScare()">TERMINATE SESSION</button>
+    </div>
+
+    <div id="final-screen">
+        <h1 id="scary-text" style="color: red; font-size: 1.2rem;">DELETING SYSTEM FILES... 0%</h1>
+        <div id="love-msg" style="display:none; text-align: center;">
+            <h1 style="color: #ff4d6d; font-size: 2.5rem; text-shadow: 0 0 10px #ff4d6d;">GOTCHA! ❤️</h1>
+            <p style="color: white; font-size: 1.2rem;">Did you really think I'd let you go?<br>Your heart has been hacked by <b>Tashreef</b>.</p>
+            <p style="color: #ff4d6d; font-size: 1.5rem;">You're Mine Forever! 🥰</p>
+        </div>
+    </div>
+
+    <script>
+        // Matrix Background Effect
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const letters = "0101010101010101LOVEHACKED";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#0F0";
+            ctx.font = fontSize + "px arial";
+            drops.forEach((y, i) => {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(draw, 33);
+
+        // Console Typing
+        const consoleEl = document.getElementById('console');
+        const logs = [
+            "> Accessing Photos...",
+            "> Scanning Messages...",
+            "> Camera Access: GRANTED ✅",
+            "> Uploading data to server 77.102.x.x",
+            "> FINALIZING ENCRYPTION..."
+        ];
+        let logIndex = 0;
+        function addLog() {
+            if (logIndex < logs.length) {
+                consoleEl.innerHTML += logs[logIndex] + "<br>";
+                logIndex++;
+                setTimeout(addLog, 800);
+            }
+        }
+        addLog();
+
+        function startScare() {
+            document.getElementById('final-screen').style.display = 'flex';
+            let percent = 0;
+            const interval = setInterval(() => {
+                percent += Math.floor(Math.random() * 15);
+                if (percent >= 100) {
+                    clearInterval(interval);
+                    showLove();
+                } else {
+                    document.getElementById('scary-text').innerText = "DELETING SYSTEM FILES... " + percent + "%";
+                }
+            }, 200);
+        }
+
+        function showLove() {
+            document.getElementById('scary-text').style.display = 'none';
+            document.getElementById('final-screen').style.background = "#1a1a1a";
+            document.getElementById('love-msg').style.display = 'block';
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-rain');
+                heart.innerHTML = "❤️";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.top = "-50px";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 3000);
+            }, 150);
+        }
+    </script>
+</body>
+</html>
